@@ -1,8 +1,13 @@
-import React from "react";
 import TodoItem from "./TodoItem";
+import type { SetTodos, Todo } from "../types";
 
-const TodoItemList = ({ todos, setTodos }) => {
-  var items = [];
+interface TodoItemListProps {
+  todos: Todo[];
+  setTodos: SetTodos;
+}
+
+const TodoItemList = ({ todos, setTodos }: TodoItemListProps) => {
+  const items: React.JSX.Element[] = [];
 
   // Create todo item list
   todos.forEach(todo => {

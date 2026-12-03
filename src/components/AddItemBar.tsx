@@ -1,11 +1,18 @@
-import React, { useState } from "react";
+import { useState } from "react";
+import type { ChangeEvent, FormEvent } from "react";
 import { v4 as uuidv4 } from "uuid";
+import type { SetTodos, Todo } from "../types";
 
-const AddItemBar = ({ todos, setTodos }) => {
+interface AddItemBarProps {
+  todos: Todo[];
+  setTodos: SetTodos;
+}
+
+const AddItemBar = ({ todos, setTodos }: AddItemBarProps) => {
   const [newTodoName, setNewTodoName] = useState("");
 
   // Add new todo item on submit
-  const onSubmit = event => {
+  const onSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
 
     // Add item only if input is not empty
@@ -23,23 +30,23 @@ const AddItemBar = ({ todos, setTodos }) => {
   };
 
   // Set name for the new todo item
-  const onChange = event => {
+  const onChange = (event: ChangeEvent<HTMLInputElement>) => {
     setNewTodoName(event.target.value);
   };
 
   return (
     <form
-      className="row mt-2 mr-1 ml-1 mb-1"
-      style={{ gridTemplateColumns: "7fr 2fr" }}
+      className="d-flex gap-2 mt-3"
       onSubmit={onSubmit}
     >
       <input
-        className="col rounded"
+        className="form-control app-input"
+        aria-label="New todo"
         placeholder="Add new todo"
         value={newTodoName}
         onChange={onChange}
       />
-      <button className="btn btn-success col-3" type="submit" value="Submit">
+      <button className="btn btn-suggest px-4" type="submit" value="Submit">
         Submit
       </button>
     </form>

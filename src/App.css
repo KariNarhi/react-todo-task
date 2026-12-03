@@ -1,34 +1,105 @@
-body {
-  margin: 40px auto;
-  max-width: 600px;
-  line-height: 1.6;
-  font-size: 18px;
-  font-family: "Comic Sans MS", cursive, sans-serif;
-  color: black;
-  padding: 0;
-  background-color: rosybrown;
+/* App layout and todo components. Builds on the portable theme in gta-vi-theme.css. */
+
+.todo-app {
+  max-width: 640px;
+  margin: 3rem auto;
+  padding: 0 1rem;
 }
 
-h5 {
-  margin: auto 0;
+.todo-panel {
+  padding: 1.5rem 1.25rem 1.25rem;
+  background:
+    linear-gradient(
+        90deg,
+        var(--magenta),
+        var(--coral-pink),
+        var(--orange),
+        var(--warm-yellow)
+      )
+      top / 100% 4px no-repeat,
+    rgba(59, 20, 107, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 1rem;
+  box-shadow: 0 20px 50px rgba(30, 5, 60, 0.45);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
 }
 
-.appbox {
-  border: 5px solid red;
-  border-radius: 5px;
-  background-color: aquamarine;
+.todo-item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
+  padding: 0.75rem 1rem;
+  background: rgba(59, 20, 107, 0.7);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-left: 4px solid var(--magenta);
+  border-radius: 0.75rem;
+  transition: transform 0.15s ease, border-color 0.15s ease;
 }
 
-.todoItem {
-  border: 2px solid black;
-  border-radius: 5px;
+.todo-item:hover {
+  transform: translateY(-2px);
+  border-color: var(--coral-pink);
 }
 
-.btn {
-  border: none;
-  color: white;
-  padding: 12px 16px;
-  font-size: 16px;
-  cursor: pointer;
-  margin-left: 1px;
+.todo-item.is-complete {
+  border-left-color: var(--warm-yellow);
+}
+
+.todo-name {
+  flex: 1;
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 500;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+
+.todo-item.is-complete .todo-name {
+  text-decoration: line-through;
+  opacity: 0.6;
+}
+
+.btn-delete {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  border-radius: 0.5rem;
+  color: var(--coral-pink);
+  background: transparent;
+  border: 2px solid var(--coral-pink);
+}
+
+.btn-delete:hover,
+.btn-delete:focus {
+  color: var(--deep-violet);
+  background: var(--coral-pink);
+  border-color: var(--coral-pink);
+  box-shadow: 0 0 0 0.2rem rgba(243, 106, 120, 0.4);
+}
+
+.btn-clear.is-complete {
+  color: var(--deep-violet);
+  background: var(--warm-yellow);
+}
+
+@media (max-width: 576px) {
+  .todo-item {
+    flex-wrap: wrap;
+  }
+
+  .todo-name {
+    flex-basis: 100%;
+  }
+
+  .todo-item .btn {
+    flex: 1;
+  }
+
+  .app-title {
+    font-size: 2.75rem;
+  }
 }
